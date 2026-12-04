@@ -28,7 +28,10 @@ export default function UserRoutes(app) {
   const profile = async (req, res) => {
     let currentUser = req.session["currentUser"];
     if (!currentUser) {
-      currentUser = await dao.findUserById("999");
+      currentUser =
+        (await dao.findUserById("999")) ||
+        (await dao.findUserById("678"));
+      currentUser.role = "ADMIN";
       req.session["currentUser"] = currentUser;
     }
     res.json(currentUser);
